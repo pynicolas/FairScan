@@ -95,19 +95,22 @@ class AppContainer(context: Context) {
     val cameraViewModelFactory = viewModelFactory { CameraViewModel(it) }
     val settingsViewModelFactory = viewModelFactory { SettingsViewModel(it) }
 
+    // Runs off the calling thread: it is called during process start, on the main thread.
     fun cleanOrphanSessions() {
-        val sessionsRoot = sessionsRoot()
-        if (!sessionsRoot.exists()) return
+        scope.launch(Dispatchers.IO) {
+            val sessionsRoot = sessionsRoot()
+            if (!sessionsRoot.exists()) return@launch
 
-        val now = System.currentTimeMillis()
+            val now = System.currentTimeMillis()
 
-        sessionsRoot.listFiles()
-            ?.filter { it.isDirectory }
-            ?.forEach { dir ->
-                if (isOldSession(dir, now)) {
-                    dir.deleteRecursively()
+            sessionsRoot.listFiles()
+                ?.filter { it.isDirectory }
+                ?.forEach { dir ->
+                    if (isOldSession(dir, now)) {
+                        dir.deleteRecursively()
+                    }
                 }
-            }
+        }
     }
 
     fun sessionsRoot(): File = File(cacheDir, "sessions")
