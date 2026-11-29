@@ -89,6 +89,7 @@ class MainActivity : ComponentActivity() {
         initLibraries()
 
         val appContainer = (application as FairScanApp).appContainer
+        appContainer.ensureScanningInitialized()
         val launchMode = resolveLaunchMode(intent)
 
         val sessionViewModel: SessionViewModel by viewModels {

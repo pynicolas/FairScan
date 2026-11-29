@@ -71,7 +71,14 @@ class AppContainer(context: Context) {
     val imageLoader = AndroidImageLoader(context.contentResolver)
     val settingsRepository = SettingsRepository(context, dataStore, scope)
 
-    init {
+    private var scanningInitialized = false
+
+    // Not done at construction: the process also starts for other reasons than scanning, e.g. when
+    // another app reads an exported PDF through the FileProvider. Loading the LiteRT segmentation
+    // model and the OCR data would be wasted work then.
+    fun ensureScanningInitialized() {
+        if (scanningInitialized) return
+        scanningInitialized = true
         scope.launch { imageSegmentationService.initialize() }
         scope.launch { ocrService.initialize() }
     }
