@@ -39,12 +39,21 @@ import org.fairscan.app.ui.screens.settings.SettingsViewModel
 import java.io.File
 
 class FairScanApp : Application() {
-    lateinit var appContainer: AppContainer
-
     override fun onCreate() {
         super.onCreate()
-        appContainer = AppContainer(this)
-        appContainer.cleanOrphanSessions()
+        AppContainerHolder.init(this)
+    }
+}
+
+// Not a property of FairScanApp, so that code using the AppContainer doesn't depend on which
+// Application class the process runs.
+object AppContainerHolder {
+    lateinit var instance: AppContainer
+        private set
+
+    fun init(context: Context) {
+        instance = AppContainer(context.applicationContext)
+        instance.cleanOrphanSessions()
     }
 }
 
