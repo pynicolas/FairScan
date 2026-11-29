@@ -282,8 +282,8 @@ class MainActivity : ComponentActivity() {
 
     private fun resolveLaunchMode(intent: Intent?): LaunchMode {
         return when (intent?.action) {
-            "org.fairscan.app.action.SCAN_TO_PDF" -> LaunchMode.EXTERNAL_SCAN_TO_PDF
-            "android.intent.action.GET_CONTENT" -> LaunchMode.EXTERNAL_SCAN_TO_PDF
+            ACTION_SCAN_TO_PDF -> LaunchMode.EXTERNAL_SCAN_TO_PDF
+            Intent.ACTION_GET_CONTENT -> LaunchMode.EXTERNAL_SCAN_TO_PDF
             else -> LaunchMode.NORMAL
         }
     }
@@ -543,5 +543,11 @@ class MainActivity : ComponentActivity() {
             }
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    companion object {
+        // Lets other apps get a scanned PDF as activity result. Also declared as intent-filter
+        // in AndroidManifest.xml.
+        const val ACTION_SCAN_TO_PDF = "org.fairscan.app.action.SCAN_TO_PDF"
     }
 }
