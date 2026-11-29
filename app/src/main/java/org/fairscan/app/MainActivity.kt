@@ -88,7 +88,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         initLibraries()
 
-        val appContainer = (application as FairScanApp).appContainer
+        val appContainer = AppContainerHolder.instance
         appContainer.ensureScanningInitialized()
         val launchMode = resolveLaunchMode(intent)
 
