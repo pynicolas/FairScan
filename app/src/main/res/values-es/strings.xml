@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="about">Acerca de</string>
     <string name="add_page">Agregar página</string>
@@ -9,7 +10,7 @@
     <string name="camera_permission_rationale">La aplicación necesita acceso a la cámara para escanear documentos. Las imágenes capturadas se guardan solo en este dispositivo y se eliminarán cuando cierres el escaneo actual.</string>
     <string name="cancel">Cancelar</string>
     <string name="change_directory">Cambiar carpeta</string>
-    <string name="clear_text">Borrar texto</string>
+    <string name="clear_text">Vaciar texto</string>
     <string name="close">Cerrar</string>
     <string name="color_mode">Filtro</string>
     <string name="color_mode_auto">Automático</string>
@@ -60,7 +61,7 @@
     <string name="rotate_left">Girar a la izquierda</string>
     <string name="rotate_right">Girar a la derecha</string>
     <string name="save">Guardar</string>
-    <string name="scan_new">Nuevo escaneo</string>
+    <string name="scan_new">Nueva extracción</string>
     <string name="scan_current">Escaneo actual</string>
     <string name="scan_discard_current">Descartar el escaneo actual</string>
     <string name="scan_resume">Reanudar escaneo</string>
@@ -75,7 +76,7 @@
     <string name="settings_ocr_languages_installed">Instalados</string>
     <string name="settings_ocr_suggested">Sugerido</string>
     <string name="settings_section_ocr">Reconocimiento de texto</string>
-    <string name="settings_section_scan">Escaneo</string>
+    <string name="settings_section_scan">Representar</string>
     <string name="settings_section_export">Exportación</string>
     <string name="share">Compartir</string>
     <string name="share_document">Compartir documento</string>
@@ -98,10 +99,12 @@
     </plurals>
     <plurals name="importing_photos" tools:ignore="MissingQuantity">
         <item quantity="one">Importando 1 foto</item>
+        <item quantity="many">Importando múltiples fotos</item>
         <item quantity="other">Importando %d fotos</item>
     </plurals>
     <plurals name="page_count" tools:ignore="MissingQuantity">
         <item quantity="one">%d página</item>
+        <item quantity="many">múltiples páginas</item>
         <item quantity="other">%d páginas</item>
     </plurals>
 </resources>
