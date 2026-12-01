@@ -76,13 +76,13 @@
     <string name="settings_ocr_languages_installed">Instalados</string>
     <string name="settings_ocr_suggested">Sugerido</string>
     <string name="settings_section_ocr">Reconocimiento de texto</string>
-    <string name="settings_section_scan">Representar</string>
+    <string name="settings_section_scan">Extraer</string>
     <string name="settings_section_export">Exportación</string>
     <string name="share">Compartir</string>
     <string name="share_document">Compartir documento</string>
     <string name="storage_permission_denied">No se puede guardar el archivo: permiso denegado</string>
-    <string name="support">Soporte</string>
-    <string name="support_last_image">Informar de un problema con la última imagen capturada</string>
+    <string name="support">Asistencia</string>
+    <string name="support_last_image">Parte de un problema con la última imagen capturada</string>
     <string name="text_recognition_disabled">Reconocimiento de texto: desactivado</string>
     <string name="text_recognition_enabled">Reconocimiento de texto: activado</string>
     <string name="turn_off_torch">Apagar linterna</string>
