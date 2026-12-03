@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="about">Acerca de</string>
     <string name="add_page">Agregar página</string>
@@ -6,10 +7,10 @@
     <string name="back">Atrás</string>
     <string name="black_and_white_jpeg_hint">Las páginas en blanco y negro serían más pequeñas y nítidas si se exportaran como PDF.</string>
     <string name="camera_permission_denied">Permiso de cámara denegado</string>
-    <string name="camera_permission_rationale">La aplicación necesita acceso a la cámara para escanear documentos. Las imágenes capturadas se guardan solo en este dispositivo y se eliminarán cuando cierres el escaneo actual.</string>
+    <string name="camera_permission_rationale">La aplicación necesita acceso a la cámara para escanear documentos. Las imágenes capturadas se guardan solo en este dispositivo y se eliminarán cuando cierres el extractor actual.</string>
     <string name="cancel">Cancelar</string>
     <string name="change_directory">Cambiar carpeta</string>
-    <string name="clear_text">Borrar texto</string>
+    <string name="clear_text">Vaciar texto</string>
     <string name="close">Cerrar</string>
     <string name="color_mode">Filtro</string>
     <string name="color_mode_auto">Automático</string>
@@ -20,7 +21,7 @@
     <string name="color_mode_original">Original</string>
     <string name="contact">Contacto</string>
     <string name="copied_logs">Registros copiados al portapapeles</string>
-    <string name="copy_logs">Copiar registros</string>
+    <string name="copy_logs">Copiar bitácoras</string>
     <string name="creating_export">Preparando la exportación…</string>
     <string name="crop">Recortar</string>
     <string name="delete">Eliminar</string>
@@ -53,14 +54,14 @@
     <string name="license">Licencia</string>
     <string name="licensed_under">Esta aplicación está licenciada bajo la GNU General Public License v3.0.</string>
     <string name="menu">Menú</string>
-    <string name="new_document_warning">El escaneo actual se perderá. ¿Deseas continuar?</string>
+    <string name="new_document_warning">Es escaneado actual se perderá. ¿Deseas continuar?</string>
     <string name="open">Abrir</string>
     <string name="open_file">Abrir archivo</string>
     <string name="reset_to_default">Restablecer valores predeterminados</string>
     <string name="rotate_left">Girar a la izquierda</string>
     <string name="rotate_right">Girar a la derecha</string>
     <string name="save">Guardar</string>
-    <string name="scan_new">Nuevo escaneo</string>
+    <string name="scan_new">Escaneo nuevo</string>
     <string name="scan_current">Escaneo actual</string>
     <string name="scan_discard_current">Descartar el escaneo actual</string>
     <string name="scan_resume">Reanudar escaneo</string>
@@ -75,13 +76,13 @@
     <string name="settings_ocr_languages_installed">Instalados</string>
     <string name="settings_ocr_suggested">Sugerido</string>
     <string name="settings_section_ocr">Reconocimiento de texto</string>
-    <string name="settings_section_scan">Escaneo</string>
+    <string name="settings_section_scan">Escanear</string>
     <string name="settings_section_export">Exportación</string>
     <string name="share">Compartir</string>
     <string name="share_document">Compartir documento</string>
     <string name="storage_permission_denied">No se puede guardar el archivo: permiso denegado</string>
-    <string name="support">Soporte</string>
-    <string name="support_last_image">Informar de un problema con la última imagen capturada</string>
+    <string name="support">Asistencia</string>
+    <string name="support_last_image">Parte de un problema con la última imagen capturada</string>
     <string name="text_recognition_disabled">Reconocimiento de texto: desactivado</string>
     <string name="text_recognition_enabled">Reconocimiento de texto: activado</string>
     <string name="turn_off_torch">Apagar linterna</string>
@@ -98,10 +99,12 @@
     </plurals>
     <plurals name="importing_photos" tools:ignore="MissingQuantity">
         <item quantity="one">Importando 1 foto</item>
+        <item quantity="many">Importando múltiples fotos</item>
         <item quantity="other">Importando %d fotos</item>
     </plurals>
     <plurals name="page_count" tools:ignore="MissingQuantity">
         <item quantity="one">%d página</item>
+        <item quantity="many">múltiples páginas</item>
         <item quantity="other">%d páginas</item>
     </plurals>
 </resources>
