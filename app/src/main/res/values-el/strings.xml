@@ -31,4 +31,5 @@
     <string name="download_dirname">Λήψεις</string>
     <string name="error_context_folder">Φάκελος εξαγωγής: %1$s</string>
     <string name="error_context_provider">Πάροχος: %1$s</string>
+    <string name="error_export_dir_permission_lost">Δεν είναι πλέον δυνατή η πρόσβαση στον επιλεγμένο φάκελο εξαγωγής. Επιλέξτε έναν άλλο φάκελο.</string>
 </resources>
