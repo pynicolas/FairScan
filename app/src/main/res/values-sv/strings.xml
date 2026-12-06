@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about">Om</string>
     <string name="add_page">Lägg till sida</string>
@@ -93,7 +94,7 @@
     <string name="yes">Ja</string>
     <string name="file_saved_to">%1$s har sparats i %2$s</string>
     <plurals name="files_saved_to">
-        <item quantity="one">%1$d filer har sparats i %2$s</item>
+        <item quantity="one">%1$d fil har sparats i %2$s</item>
         <item quantity="other">%1$d filer har sparats i %2$s</item>
     </plurals>
     <plurals name="importing_photos">
