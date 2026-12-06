@@ -2,4 +2,33 @@
 <resources>
     <string name="about">Σχετικά</string>
     <string name="add_page">Προσθήκη σελίδας</string>
+    <string name="app_tagline">Μια απλή εφαρμογή για τη σάρωση των εγγράφων σας, που σέβεται την ιδιωτικότητά σας.</string>
+    <string name="apply">Εφαρμογή</string>
+    <string name="back">Πίσω</string>
+    <string name="black_and_white_jpeg_hint">Οι ασπρόμαυρες σελίδες θα έχουν μικρότερο μέγεθος αρχείου και μεγαλύτερη ευκρίνεια αν εξαχθούν ως PDF.</string>
+    <string name="camera_permission_denied">Δεν παραχωρήθηκε άδεια πρόσβασης στην κάμερα</string>
+    <string name="camera_permission_rationale">Η εφαρμογή χρειάζεται πρόσβαση στην κάμερα για τη σάρωση εγγράφων. Οι εικόνες που λαμβάνονται αποθηκεύονται μόνο σε αυτήν τη συσκευή και διαγράφονται όταν κλείσετε την τρέχουσα σάρωση.</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="change_directory">Αλλαγή φακέλου</string>
+    <string name="clear_text">Εκκαθάριση κειμένου</string>
+    <string name="close">Κλείσιμο</string>
+    <string name="color_mode">Φίλτρο</string>
+    <string name="color_mode_auto">Αυτόματη</string>
+    <string name="color_mode_black_and_white">Ασπρόμαυρο</string>
+    <string name="color_mode_color">Χρώμα</string>
+    <string name="color_mode_default">Προεπιλεγμένο φίλτρο</string>
+    <string name="color_mode_grayscale">Κλίμακα του γκρι</string>
+    <string name="color_mode_original">Πρωτότυπο</string>
+    <string name="contact">Επαφή</string>
+    <string name="copied_logs">Τα αρχεία καταγραφής αντιγράφηκαν στο πρόχειρο</string>
+    <string name="copy_logs">Αντιγραφή αρχείων καταγραφής</string>
+    <string name="creating_export">Προετοιμασία εξαγωγής…</string>
+    <string name="crop">Περικοπή</string>
+    <string name="delete">Διαγραφή</string>
+    <string name="delete_page">Διαγραφή σελίδας</string>
+    <string name="delete_page_warning">Θέλετε να διαγράψετε αυτή τη σελίδα;</string>
+    <string name="developer">Προγραμματιστής</string>
+    <string name="download_dirname">Λήψεις</string>
+    <string name="error_context_folder">Φάκελος εξαγωγής: %1$s</string>
+    <string name="error_context_provider">Πάροχος: %1$s</string>
 </resources>
