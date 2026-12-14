@@ -100,14 +100,9 @@ FairScan works on any device that:
 
 ---
 
-## Experimental: Scan to PDF via intent
+## Scan to PDF via intent
 
 FairScan can be invoked by other Android applications to perform a document scan and return a generated PDF.
-
-This feature is **experimental** and intended for developers who want to rely on FairScan as a
-simple, privacy-respecting scanning tool.
-The intent contract and behavior may change between versions, and backward compatibility
-is not guaranteed at this stage.
 
 Intent action: `org.fairscan.app.action.SCAN_TO_PDF`
 
