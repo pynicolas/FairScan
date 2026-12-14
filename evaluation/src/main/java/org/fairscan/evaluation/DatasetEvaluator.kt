@@ -58,42 +58,28 @@ fun interface DatasetEvaluation {
 
 object DatasetEvaluator {
 
-    data class Entry(
-        val name: String,
-        val inputFile: File,
-        val maskFile: File
-    )
-
     fun run(
         evaluation: DatasetEvaluation = { name, _, enhanced ->
             println("Processing $name")
             EvaluationResult(listOf(EvaluationImage(enhanced, "end result")))
         },
-        inputDir: File = File("evaluation/dataset/images"),
+        inputDir: File = File("evaluation/dataset/images/color"),
         outputDir: File = File("evaluation/reports/results")
     ) {
-        val maskDir = File("evaluation/dataset/masks")
         outputDir.mkdirs()
 
-        val entries = inputDir.listFiles { f -> f.extension.lowercase() in listOf("jpg", "jpeg") }
-            ?.mapNotNull { img ->
-                val mask = File(maskDir, img.nameWithoutExtension + ".png")
-                if (mask.exists()) Entry(img.nameWithoutExtension, img, mask) else null
-            }?.sortedBy { e -> e.name }
+        val inputFiles = inputDir.listFiles { f -> f.extension.lowercase() in listOf("jpg", "jpeg") }
+            ?.sortedBy { f -> f.name }
             ?: emptyList()
 
         val htmlFragments = mutableListOf<String>()
 
-        for (entry in entries) {
-            val inputMat = Imgcodecs.imread(entry.inputFile.absolutePath)
+        for (inputFile in inputFiles) {
+            val name = inputFile.nameWithoutExtension
+            val inputMat = Imgcodecs.imread(inputFile.absolutePath)
             if (inputMat.empty()) continue
 
-            val maskMat = Imgcodecs.imread(entry.maskFile.absolutePath, Imgcodecs.IMREAD_UNCHANGED)
-            if (maskMat.empty()) {
-                inputMat.release()
-                continue
-            }
-
+            val maskMat = Models.segmentation.segment(inputMat)
             val mask = MatMask(maskMat)
             val quad = detectDocumentQuad(mask, inputMat.size().toImageSize(), Mode.CAPTURE)
                 ?.scaledTo(mask.width, mask.height, inputMat.width(), inputMat.height())
@@ -102,8 +88,8 @@ object DatasetEvaluator {
                 val colorMode = autoColorMode(inputMat, mask, quad)
                 val cropped = extractDocument(inputMat, quad, 0, maxPixels, { i -> i })
                 val enhanced = enhanceCapturedImage(cropped, colorMode, colorMode, maxPixels)
-                val result = evaluation.evaluate(entry.name, cropped, enhanced)
-                htmlFragments += renderEntry(entry.name, inputMat, result, outputDir)
+                val result = evaluation.evaluate(name, cropped, enhanced)
+                htmlFragments += renderEntry(name, inputMat, result, outputDir)
                 cropped.release()
             }
             inputMat.release()
