@@ -2,13 +2,14 @@
 
 ## Preparing the environment
 
-### Python
+### ONNX model
 
 ```bash
-cd python
+cd models
 python -m venv venv
 source venv/bin/activate         # venv\Scripts\activate on Windows
 pip install -r requirements.txt
+python set_up_onnx.py
 ```
 
 ### Images
