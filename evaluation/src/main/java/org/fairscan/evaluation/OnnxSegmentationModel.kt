@@ -21,6 +21,7 @@ import org.opencv.core.MatOfByte
 import org.opencv.core.Scalar
 import org.opencv.core.Size
 import org.opencv.dnn.Dnn
+import org.opencv.dnn.Image2BlobParams
 
 /** Runs a segmentation model with OpenCV DNN. Not thread-safe. */
 class OnnxSegmentationModel(onnx: ByteArray) {
@@ -32,10 +33,14 @@ class OnnxSegmentationModel(onnx: ByteArray) {
     /** @return a 256x256 CV_8UC1 mask (0 or 255). The caller releases it. */
     fun segment(bgr: Mat): Mat {
         require(bgr.type() == CvType.CV_8UC3)
-        val blob = Dnn.blobFromImage(
-            bgr, 1.0 / 127.5, Size(SIZE.toDouble(), SIZE.toDouble()),
-            Scalar(127.5, 127.5, 127.5), true, false
+        // ImageNet normalization
+        val params = Image2BlobParams(
+            Scalar(1 / 58.395, 1 / 57.12, 1 / 57.375),
+            Size(SIZE.toDouble(), SIZE.toDouble()),
+            Scalar(123.675, 116.28, 103.53),
+            true
         )
+        val blob = Dnn.blobFromImageWithParams(bgr, params)
         net.setInput(blob)
         val output = net.forward() // 1x1x256x256, logits
         val logits = output.reshape(1, SIZE)

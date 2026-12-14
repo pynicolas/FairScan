@@ -69,7 +69,11 @@ class ImageSegmentationService(private val context: Context, private val logger:
             ImageProcessor
                 .Builder()
                 .add(ResizeOp(h, w, ResizeOp.ResizeMethod.BILINEAR))
-                .add(NormalizeOp(127.5f, 127.5f)) // TODO check if it's correct
+                // ImageNet normalization
+                .add(NormalizeOp(
+                    floatArrayOf(123.675f, 116.28f, 103.53f),
+                    floatArrayOf(58.395f, 57.12f, 57.375f)
+                ))
                 .build()
         val tensorImage = TensorImage(DataType.FLOAT32)
         tensorImage.load(bitmap)
