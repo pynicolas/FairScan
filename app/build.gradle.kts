@@ -138,6 +138,10 @@ androidComponents {
                 ?.identifier
             output.outputFileName = "FairScan-${output.versionName.get()}-${abi}.apk"
         }
+        // APK: compress native libs to reduce download size, at the cost of a larger installed size
+        variant.packaging.jniLibs.useLegacyPackaging.set(true)
+        // AAB: keep native libs uncompressed in APKs generated from the bundle.
+        variant.packaging.jniLibs.useLegacyPackagingFromBundle.set(false)
     }
 }
 
