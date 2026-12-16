@@ -202,12 +202,13 @@ fun CameraScreen(
     val onCapture = {
         previewView?.bitmap?.let {
             Log.i("FairScan", "Pressed <Capture>")
-            cameraViewModel.onCapturePressed(it)
-            captureController.takePicture(
-                onImageCaptured = { imageProxy, opticalMeasures ->
-                    cameraViewModel.onImageCaptured(imageProxy, opticalMeasures)
-                }
-            )
+            if (cameraViewModel.onCapturePressed(it)) {
+                captureController.takePicture(
+                    onImageCaptured = { imageProxy, opticalMeasures ->
+                        cameraViewModel.onImageCaptured(imageProxy, opticalMeasures)
+                    }
+                )
+            }
         }?: Unit
     }
     LaunchedEffect(Unit) {
