@@ -80,9 +80,13 @@ class CameraViewModel(appContainer: AppContainer): ViewModel() {
         _liveAnalysisState.value = LiveAnalysisState()
     }
 
-    fun onCapturePressed(frozenImage: Bitmap) {
+    fun onCapturePressed(frozenImage: Bitmap): Boolean {
+        if (_captureState.value !is CaptureState.Idle) {
+            return false
+        }
         _captureState.value = CaptureState.Capturing(frozenImage)
         resetLiveAnalysis()
+        return true
     }
 
     private fun onCaptureProcessed(captured: CapturedPage?) {
