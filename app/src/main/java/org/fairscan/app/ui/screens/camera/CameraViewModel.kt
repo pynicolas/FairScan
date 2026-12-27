@@ -144,11 +144,11 @@ class CameraViewModel(appContainer: AppContainer): ViewModel() {
         if (imageProxy != null) {
             viewModelScope.launch {
                 try {
-                    val source = imageProxy.toBitmap()
-                    val rotationDegrees = imageProxy.imageInfo.rotationDegrees
-                    val page =
+                    val page = imageProxy.use {
+                        val source = imageProxy.toBitmap()
+                        val rotationDegrees = imageProxy.imageInfo.rotationDegrees
                         processCapturedImage(source, rotationDegrees, opticalMeasures, Mode.CAPTURE)
-                    imageProxy.close()
+                    }
                     onCaptureProcessed(page)
                 } catch (e: RuntimeException) {
                     logger.e("Camera", "Failed to process captured image", e)
