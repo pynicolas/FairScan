@@ -6,8 +6,8 @@
     <string name="apply">นำไปใช้</string>
     <string name="back">ถอยกลับ</string>
     <string name="black_and_white_jpeg_hint">หน้าขาวดำจะมีขนาดเล็กและคมขึ้นกว่าหากส่งออกเป็น PDF</string>
-    <string name="camera_permission_denied">การอนุญาตการเข้าถึงกล้องถูกปฏิเสธ</string>
-    <string name="camera_permission_rationale">แอปนี้จำเป็นต้องมีการอนุญาตการเข้าถึงกล้องเพื่อสแกนเอกสาร ภาพที่ถ่ายจะถูกเก็บบนอุปกรณ์นี้เท่านั้น และจะถูกลบเมื่อคุณปิดการสแกนปัจจุบัน</string>
+    <string name="camera_permission_denied">การขอสิทธิ์การเข้าถึงกล้องถูกปฏิเสธ</string>
+    <string name="camera_permission_rationale">แอปนี้จำเป็นต้องมีการขอสิทธิ์การเข้าถึงกล้องเพื่อสแกนเอกสาร ภาพที่ถ่ายจะถูกเก็บบนอุปกรณ์นี้เท่านั้น และจะถูกลบเมื่อคุณปิดการสแกนปัจจุบัน</string>
     <string name="cancel">ยกเลิก</string>
     <string name="change_directory">เปลี่ยนโฟลเดอร์</string>
     <string name="clear_text">เคลียร์ข้อความ</string>
@@ -80,7 +80,7 @@
     <string name="settings_section_export">ส่งออก</string>
     <string name="share">แชร์</string>
     <string name="share_document">แชร์เอกสาร</string>
-    <string name="storage_permission_denied">ไม่สามารถบันทึกไฟล์ได้: การอนุญาตถูกปฏิเสธ</string>
+    <string name="storage_permission_denied">ไม่สามารถบันทึกไฟล์ได้: การขอสิทธิ์ถูกปฏิเสธ</string>
     <string name="support">ช่วยเหลือ</string>
     <string name="support_last_image">รายงานปัญหาด้วยภาพถ่ายล่าสุด</string>
     <string name="text_recognition_disabled">การจดจำข้อความ: ปิด</string>
