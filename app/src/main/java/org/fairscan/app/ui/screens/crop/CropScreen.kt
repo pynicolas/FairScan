@@ -187,15 +187,9 @@ private fun DragQuadOverlay(
                         // Prefer the index stored at raw touch-down (exact touch position,
                         // before slop). Fall back to re-detecting at the slop position only
                         // when the raw-touch handler missed the down event.
-                        val cornerIndex = if (state.touchDownCornerIndex >= 0) {
-                            state.touchDownCornerIndex
-                        } else {
-                            quadHandler.findTouchedCorner(startPos, quad, containerSize, displaySize)
-                        }
-
-                        if (cornerIndex >= 0) {
-                            state.startCornerDrag(cornerIndex)
-                        }
+                        val cornerIndex = state.touchDownCornerIndex.takeIf { it >= 0 }
+                            ?: quadHandler.findNearestCorner(startPos, quad, containerSize, displaySize)
+                        state.startCornerDrag(cornerIndex)
                     },
                     onDragEnd = {
                         state.rollbackLastDragStepIfLikelyLiftWiggle(liftWiggleThresholdPx)
@@ -236,10 +230,8 @@ private fun DragQuadOverlay(
                     val down = awaitFirstDown(requireUnconsumed = false)
                     val quad = state.editableQuad
                     if (quad != null) {
-                        val cIdx = quadHandler.findTouchedCorner(down.position, quad, containerSize, displaySize)
-                        if (cIdx >= 0) {
-                            state.onTouchDown(down.position, cIdx)
-                        }
+                        val cIdx = quadHandler.findNearestCorner(down.position, quad, containerSize, displaySize)
+                        state.onTouchDown(down.position, cIdx)
                     }
                     // For a tap (no drag): waitForUpOrCancellation() sees the UP event and
                     // returns it, so we call onTouchUp() here.
