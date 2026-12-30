@@ -26,28 +26,14 @@ class QuadEditingHandler {
         const val CORNER_TOUCH_RADIUS = 90f
     }
 
-    fun findTouchedCorner(
+    fun findNearestCorner(
         touchPos: Offset,
         quad: Quad,
         containerSize: IntSize,
         displaySize: IntSize
     ): Int {
-        return findTouchedCornerCandidates(touchPos, quad, containerSize, displaySize)
-            .firstOrNull() ?: -1
-    }
-
-    fun findTouchedCornerCandidates(
-        touchPos: Offset,
-        quad: Quad,
-        containerSize: IntSize,
-        displaySize: IntSize
-    ): List<Int> {
         val corners = getCornerPositions(quad, containerSize, displaySize)
-        return corners
-            .mapIndexed { index, corner -> index to (touchPos - corner).getDistance() }
-            .filter { (_, distance) -> distance < CORNER_TOUCH_RADIUS }
-            .sortedBy { (_, distance) -> distance }
-            .map { (index, _) -> index }
+        return corners.indices.minBy { (touchPos - corners[it]).getDistanceSquared() }
     }
 
     fun updateQuadCorner(quad: Quad, cornerIndex: Int, delta: Offset): Quad {
