@@ -166,11 +166,13 @@ fun extractDocument(
     autoColorMode: ColorMode,
     maxPixels: Long,
     opticalMeasures: OpticalMeasures? = null,
+    straightenLines: Boolean = false,
 ): Mat {
     val enhancement = { mat: Mat ->
         enhanceCapturedImage(mat, colorMode, autoColorMode, maxPixels)
     }
-    return extractDocument(inputMat, quad, rotationDegrees, maxPixels, enhancement, opticalMeasures)
+    return extractDocument(inputMat, quad, rotationDegrees, maxPixels, enhancement, opticalMeasures,
+        straightenLines)
 }
 
 fun extractDocument(
@@ -180,6 +182,7 @@ fun extractDocument(
     maxPixels: Long,
     enhancement: (Mat) -> Mat,
     opticalMeasures: OpticalMeasures? = null,
+    straightenLines: Boolean = false,
 ): Mat {
     val estimatedDimensions = estimateRealDimensions(
         quad,
@@ -206,7 +209,16 @@ fun extractDocument(
     val outputSize = Size(targetWidth, targetHeight)
     Imgproc.warpPerspective(inputMat, warped, transform, outputSize)
 
-    val resized = resizeForMaxPixels(warped, maxPixels.toDouble())
+    var resized = resizeForMaxPixels(warped, maxPixels.toDouble())
+    if (straightenLines) {
+        // Measured on the page before it is reduced, so that the result does not depend on maxPixels.
+        findLineShift(warped)?.let { shift ->
+            val straightened = shift.applyTo(resized)
+            releaseAll(resized)
+            shift.release()
+            resized = straightened
+        }
+    }
     val enhanced = enhancement(resized)
     val rotated = rotate(enhanced, rotationDegrees)
 
